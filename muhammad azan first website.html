@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Muhammad Azan | Future Game Creator 🎮</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#05000f;
+color:white;
+overflow-x:hidden;
+
+}
+
+
+/* Neon background */
+
+body::before{
+
+content:"";
+position:fixed;
+
+width:600px;
+height:600px;
+
+background:#00ffff;
+
+filter:blur(180px);
+
+top:-200px;
+left:-200px;
+
+z-index:-1;
+
+}
+
+
+body::after{
+
+content:"";
+position:fixed;
+
+width:600px;
+height:600px;
+
+background:#ff00ff;
+
+filter:blur(180px);
+
+bottom:-200px;
+right:-200px;
+
+z-index:-1;
+
+}
+
+
+
+/* Navigation */
+
+nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:30px 8%;
+
+}
+
+
+.logo{
+
+font-size:30px;
+font-weight:900;
+
+color:#00ffff;
+
+text-shadow:
+0 0 20px #00ffff;
+
+}
+
+
+nav a{
+
+color:white;
+text-decoration:none;
+
+margin-left:25px;
+
+}
+
+
+nav a:hover{
+
+color:#00ffff;
+
+}
+
+
+
+/* Hero */
+
+.hero{
+
+height:90vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+
+
+.hero h1{
+
+font-size:80px;
+
+background:
+linear-gradient(
+90deg,
+#00ffff,
+#ff00ff
+);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+animation:glow 3s infinite alternate;
+
+}
+
+
+
+@keyframes glow{
+
+from{
+filter:drop-shadow(0 0 10px cyan);
+}
+
+to{
+filter:drop-shadow(0 0 30px magenta);
+}
+
+}
+
+
+
+.hero h2{
+
+font-size:35px;
+
+margin:20px;
+
+}
+
+
+.hero p{
+
+font-size:20px;
+
+color:#aaa;
+
+max-width:700px;
+
+margin:auto;
+
+line-height:1.6;
+
+}
+
+
+
+.button{
+
+display:inline-block;
+
+margin-top:30px;
+
+padding:18px 45px;
+
+background:#00ffff;
+
+color:black;
+
+border-radius:50px;
+
+font-weight:bold;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+
+.button:hover{
+
+transform:scale(1.1);
+
+box-shadow:
+0 0 40px cyan;
+
+}
+
+
+
+
+
+/* Sections */
+
+
+section{
+
+padding:80px 8%;
+
+}
+
+
+.title{
+
+text-align:center;
+
+font-size:45px;
+
+color:#00ffff;
+
+margin-bottom:50px;
+
+}
+
+
+
+/* Cards */
+
+
+.container{
+
+display:flex;
+
+justify-content:center;
+
+gap:30px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+.card{
+
+width:320px;
+
+padding:35px;
+
+background:
+rgba(255,255,255,.08);
+
+border:
+
+1px solid rgba(255,255,255,.2);
+
+border-radius:25px;
+
+backdrop-filter:blur(15px);
+
+transition:.4s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-15px);
+
+box-shadow:
+
+0 0 30px #00ffff;
+
+}
+
+
+.card h2{
+
+color:#00ffff;
+
+margin-bottom:20px;
+
+}
+
+
+
+.card p{
+
+color:#ddd;
+
+line-height:1.7;
+
+}
+
+
+
+/* Skill bars */
+
+
+.skill{
+
+margin:25px auto;
+
+max-width:700px;
+
+}
+
+
+.skill-name{
+
+margin-bottom:10px;
+
+font-size:20px;
+
+}
+
+
+
+.bar{
+
+height:20px;
+
+background:#222;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+
+
+.fill{
+
+height:100%;
+
+background:
+
+linear-gradient(
+90deg,
+cyan,
+magenta
+);
+
+}
+
+
+
+
+
+/* Mission boxes */
+
+
+.mission{
+
+max-width:800px;
+
+margin:20px auto;
+
+padding:25px;
+
+background:#111;
+
+border-radius:20px;
+
+border-left:5px solid cyan;
+
+}
+
+
+
+
+
+footer{
+
+text-align:center;
+
+padding:40px;
+
+color:#777;
+
+}
+
+
+@media(max-width:700px){
+
+.hero h1{
+
+font-size:45px;
+
+}
+
+
+nav{
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<div class="logo">
+AZAN.DEV 🎮
+</div>
+
+
+<div>
+
+<a href="#about">About</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#missions">Missions</a>
+
+<a href="#projects">Projects</a>
+
+</div>
+
+
+</nav>
+
+
+
+<section class="hero">
+
+
+<div>
+
+
+<h1>
+Muhammad Azan
+</h1>
+
+
+<h2>
+Future Game Creator 🎮
+</h2>
+
+
+<p>
+A 9th class student learning coding,
+building websites, and preparing to create
+amazing games in the future.
+</p>
+
+
+<a class="button" href="#about">
+START MISSION 🚀
+</a>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section id="about">
+
+
+<h1 class="title">
+👤 Player Profile
+</h1>
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h2>
+About Me
+</h2>
+
+
+<p>
+
+Name: Muhammad Azan
+
+<br><br>
+
+Class: 9th
+
+<br><br>
+
+Role: Future Game Creator
+
+<br><br>
+
+Learning: HTML, CSS, JavaScript
+
+</p>
+
+
+</div>
+
+
+
+<div class="card">
+
+
+<h2>
+My Dream 🎯
+</h2>
+
+
+<p>
+
+My goal is to become a game creator,
+build amazing worlds, and create
+digital experiences people enjoy.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section id="skills">
+
+
+<h1 class="title">
+⚡ Skill Tree
+</h1>
+
+
+
+<div class="skill">
+
+<div class="skill-name">
+HTML 🟢
+</div>
+
+<div class="bar">
+
+<div class="fill" style="width:80%"></div>
+
+</div>
+
+</div>
+
+
+
+
+<div class="skill">
+
+<div class="skill-name">
+CSS 🎨
+</div>
+
+<div class="bar">
+
+<div class="fill" style="width:65%"></div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="skill">
+
+<div class="skill-name">
+JavaScript 🔒
+</div>
+
+<div class="bar">
+
+<div class="fill" style="width:25%"></div>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="skill">
+
+<div class="skill-name">
+Game Development 🎮
+</div>
+
+<div class="bar">
+
+<div class="fill" style="width:10%"></div>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section id="missions">
+
+
+<h1 class="title">
+🎯 Missions
+</h1>
+
+
+
+<div class="mission">
+
+<h2>
+✅ Mission Completed
+</h2>
+
+<p>
+Created my first personal website using HTML and CSS.
+</p>
+
+</div>
+
+
+
+<div class="mission">
+
+<h2>
+⚔️ Current Mission
+</h2>
+
+<p>
+Learning JavaScript and improving my coding skills.
+</p>
+
+</div>
+
+
+
+
+<div class="mission">
+
+<h2>
+🚀 Future Mission
+</h2>
+
+<p>
+Create my first game and share it with the world.
+</p>
+
+</div>
+
+
+
+<div class="mission">
+
+<h2>
+🏆 Final Mission
+</h2>
+
+<p>
+Become a professional game developer.
+</p>
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section id="projects">
+
+
+<h1 class="title">
+🎮 My Projects
+</h1>
+
+
+
+<div class="container">
+
+
+
+<div class="card">
+
+<h2>
+🌐 First Website
+</h2>
+
+<p>
+My first step into web development.
+A place where I show my coding journey.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>
+🧮 Future JavaScript Projects
+</h2>
+
+<p>
+Building interactive projects
+and learning how websites work.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>
+👾 Future Games
+</h2>
+
+<p>
+My dream project:
+creating fun games for players.
+</p>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section>
+
+
+<h1 class="title">
+🏆 Achievements
+</h1>
+
+
+<div class="container">
+
+
+<div class="card">
+
+<h2>
+Level 1
+</h2>
+
+<p>
+Started my coding journey.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>
+Level 2
+</h2>
+
+<p>
+Built my first website.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>
+Level Up Soon
+</h2>
+
+<p>
+Master JavaScript and game creation.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section>
+
+
+<h1 class="title">
+📊 Developer Status
+</h1>
+
+
+<div class="card" style="margin:auto;text-align:center">
+
+
+<h2>
+Muhammad Azan
+</h2>
+
+
+<p>
+
+🎮 Role:
+Future Game Creator
+
+<br><br>
+
+⭐ Level:
+Beginner Developer
+
+<br><br>
+
+🔥 Mission:
+Create amazing games
+
+<br><br>
+
+💻 Status:
+Learning & Building
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<footer>
+
+<h2>
+AZAN GAME STUDIO 🎮
+</h2>
+
+<p>
+© 2026 Muhammad Azan | Built with HTML & CSS
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>
